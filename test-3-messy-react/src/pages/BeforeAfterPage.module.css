@@ -1,0 +1,153 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+}
+
+/* ── Toolbar ── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.viewToggle {
+  display: flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.viewBtn {
+  padding: 7px 14px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  border-right: 1px solid var(--border);
+  transition: background 0.1s, color 0.1s;
+}
+
+.viewBtn:last-child { border-right: none; }
+
+.viewBtn:hover { background: var(--surface2); color: var(--text); }
+
+.viewBtn.active { background: var(--surface2); color: var(--accent); }
+
+.legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.legendBad, .legendGood {
+  font-size: 12px;
+}
+
+.legendBad { color: #ff7b72; }
+.legendGood { color: #3fb950; }
+
+/* ── Code grid ── */
+.grid {
+  display: grid;
+  gap: 0;
+  flex: 1;
+  min-height: 0;
+}
+
+.grid.split {
+  grid-template-columns: 1fr 1px 1fr;
+}
+
+.grid.before,
+.grid.after {
+  grid-template-columns: 1fr;
+}
+
+.splitDivider {
+  background: var(--border);
+  width: 1px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.split .panel:first-child {
+  border-right: none;
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.split .panel:last-child {
+  border-left: none;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border);
+}
+
+.panelBad {
+  background: rgba(255, 123, 114, 0.06);
+  color: #ff7b72;
+}
+
+.panelGood {
+  background: rgba(63, 185, 80, 0.06);
+  color: #3fb950;
+}
+
+.issueCount {
+  margin-left: auto;
+  padding: 2px 8px;
+  background: rgba(255, 123, 114, 0.12);
+  border: 1px solid rgba(255, 123, 114, 0.25);
+  border-radius: 10px;
+  font-size: 11px;
+}
+
+.fixCount {
+  margin-left: auto;
+  padding: 2px 8px;
+  background: rgba(63, 185, 80, 0.12);
+  border: 1px solid rgba(63, 185, 80, 0.25);
+  border-radius: 10px;
+  font-size: 11px;
+}
+
+/* panel content scrolls */
+.panel :global(.prism-code),
+.panel pre {
+  border-radius: 0 !important;
+  border: none !important;
+  max-height: calc(100vh - 280px);
+  overflow-y: auto;
+}
+
+@media (max-width: 760px) {
+  .grid.split {
+    grid-template-columns: 1fr;
+  }
+  .splitDivider { display: none; }
+  .split .panel:first-child,
+  .split .panel:last-child {
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+  }
+}

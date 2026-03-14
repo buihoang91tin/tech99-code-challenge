@@ -1,0 +1,38 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface2: #1c2333;
+  --surface3: #212830;
+  --border: #30363d;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --text-secondary: #c9d1d9;
+  --accent: #58a6ff;
+  --error: #ff7b72;
+  --success: #3fb950;
+  --warning: #e3b341;
+  --radius: 10px;
+  --radius-sm: 6px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#root { display: flex; flex-direction: column; min-height: 100vh; }
+
+button { font-family: inherit; cursor: pointer; border: none; }
+a { color: var(--accent); text-decoration: none; }
+
+/* Keyboard focus rings — never remove outline globally */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
